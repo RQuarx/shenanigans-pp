@@ -32,11 +32,10 @@ try
                                     std::tie(std::ignore, p.first, p.second) = t;
 
                                     return { std::get<0>(t), p.first && p.second ? "fizzbuzz" : p.first ? "fizz" : p.second ? "buzz" : "" };
-                              })
-      | std::views::filter([](std::pair<std::uint64_t, std::string_view> p) -> bool { return !p.second.empty(); }),
+                              }),
         [](auto p)
         {
-            std::apply([](auto i, auto s) { std::println("{}: {}", i, s); }, std::tuple { std::get<0>(p), std::get<1>(p) });
+            std::apply([](auto i, auto s) { std::println("{}", s.empty() ? std::to_string(i) : s); }, std::tuple { std::get<0>(p), std::get<1>(p) });
         }), 0;
     /* clang-format on */
 }
