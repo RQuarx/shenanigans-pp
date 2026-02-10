@@ -1,0 +1,9 @@
+{
+    "editor.rulers": [],
+    "clangd.arguments": [
+        "--compile-commands-dir=target"
+    ],
+
+    "C_Cpp.default.compileCommands": "/home/kei/Dev/cchell/target/compile_commands.json",
+    "C_Cpp.default.configurationProvider": "mesonbuild.mesonbuild"
+}
